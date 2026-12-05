@@ -3,4 +3,8 @@ name: skills
 description: Use the skills selected in Agent Upskill when a task matches or the user asks for one. Explain the outcome in plain language.
 ---
 
-When the user's task may match one of their Agent Upskill skills, or they ask to use one, call `skills_list` once in this conversation, then `skill_read`. Read the entire text that `skill_read` returns, from start to end, before you act. Never shorten or slice it, even when it is long, and follow every instruction in it, including any at the end.
+When a task may match one of the user's selected skills, or they ask to use one:
+List Agent Upskill's resources. To use a selected skill, read its complete
+`skill://agentupskill/<id>/SKILL.md`, then open only the references it links by their
+listed `skill://` URIs. Do not guess paths. If a read is refused, list resources again.
+Follow the instructions from start to end before acting.

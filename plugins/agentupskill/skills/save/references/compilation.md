@@ -12,15 +12,13 @@ all compilation before dispatching Save: one overview of this cumulative note,
 every affected reusable topic document, and one recent-memory briefing.
 Complete compilation as part of the same Save. If compilation or source loading fails before
 dispatch, retain the draft and report Save incomplete: no new note was published.
-On older hosts without this capability, preserve legacy Save, explicitly report
-compilation unavailable, and do not pretend a note-only receipt includes knowledge.
 
 For bounded assessed maintenance, additionally require the discovered save schema
 to advertise structured.compilation.assessment and fresh session_context.knowledge
 to return assessment.available: true, schemaVersion: 1 and compilerVersion:
-'wiki-save-v1'. Use that writer only with both checks. Older compilation hosts keep
-their save-v1 workflow; report assessment unavailable and coverage unknown. Never
-send unsupported assessment fields or claim assessed maintenance from legacy Save.
+'wiki-save-v1'. Use that writer only with both checks. If either check is missing,
+report assessment unavailable and coverage unknown. Never send unsupported fields
+or claim assessed maintenance without its receipt evidence.
 Once assessment support is advertised, never downgrade to save-v1 to evade a
 failed or unresolved assessment. Conflicting capability reports require a fresh
 schema/context check; retain the draft while support remains uncertain.
@@ -92,8 +90,7 @@ claim operator review merely because content was generated.
 
 Each document change includes compilation: {schemaVersion:1,role,key,
 compilerVersion:'wiki-save-v1',sources:[...],coverage:{omitted:0}} for the assessed
-writer; use compilerVersion: 'save-v1' only on the older compilation host described
-above. The briefing uses the plan's omitted count. The overview has exactly the
+writer. The briefing uses the plan's omitted count. The overview has exactly the
 prospective source. Topics cite every current note used within the per-topic
 source limit. State any known coverage gap.
 The briefing cites exactly the plan's seven-or-fewer sources, including prospective
