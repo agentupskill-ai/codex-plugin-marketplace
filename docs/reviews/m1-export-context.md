@@ -7,12 +7,12 @@ byte. The package retains its Marketplace identity and uses Sync for onboarding.
 The Skills bridge and Sync use listed skill resources. Save and Sync allow five
 preparation attempts and use the server-provided retry interval. Sync requests
 an explicit limit and recovers omitted documents. Save writes a user-only
-temporary draft before reading session context and retains it through receipt
-verification.
+temporary draft before requesting fresh session context and keeps it current
+through receipt verification.
 
 For a new connection the manifest and README request memory access, Skills
-identity and Skills read. A legacy combined connection may have approved
-additional scopes. During reauthorization the recovery guidance requires
+identity and Skills read. A combined 0.9.0 setup requested Skills write access
+as well. During reauthorization the recovery guidance requires
 confirming the latest complete approved scope set from the user or their approval
 record. Server fixtures preserved existing grants and completed a legacy consent
 flow with the narrower grant for the new connection.
@@ -25,10 +25,16 @@ A separate disposable Git Marketplace fixture upgraded 0.9.0 to matching 0.10.0
 bytes. Authenticated upgrade and reauthorization are separate acceptance checks.
 
 The paired server source declares memory index selection and a Sync limit, and
-exposes compilation and assessed compilation together when the account and
-server admit them. Live capabilities are checked through the discovered schemas
-and fresh session context.
+exposes both compilation and assessed compilation when the account and server
+admit writes. Its regular context returns the two capabilities together, and the
+admission check can withhold both. The plugin checks capabilities through the
+discovered schemas and fresh session context.
 
-The existing Export integrity workflow hashes the committed export and this
-review document. Publication requires separate approval after production
-validation of all five long Skills files or deployment of their remediation.
+The existing Export integrity workflow hashes the 13 committed export files
+and this review document. It sorts raw paths and hashes each path, a NUL byte,
+its Git mode, a NUL byte, its content SHA-256 in hex and a newline. The receipt
+and workflow file are excluded from the input.
+
+Publication waits for the paired server deployment, then production resource
+reads that verify all five long Skills files end to end or deployment of their
+remediation. The final Marketplace head requires separate release approval.
