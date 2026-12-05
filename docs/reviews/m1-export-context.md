@@ -6,15 +6,28 @@ byte. The package retains its Marketplace identity and uses Sync for onboarding.
 
 The Skills bridge and Sync use listed skill resources. Save and Sync allow five
 preparation attempts and use the server-provided retry interval. Sync requests
-an explicit limit and recovers omitted documents. Save keeps a local draft
-through verification and documents immutable revision paths. The new connection
-manifest and README request memory access, Skills identity and Skills read.
+an explicit limit and recovers omitted documents. Save writes a user-only
+temporary draft before reading session context and retains it through receipt
+verification.
 
-Two clean exports on Node 24.22.3 yielded identical files. The host export
-digest is `63f1cea8614947ac492e6f58665d7c1b2f541a4b239827ad08183c9f49fd9442`, computed over sorted paths, Git modes and
-per-file SHA-256 values. Codex CLI 0.156.1 installed the package from a local
-Marketplace fixture in a disposable home, and the installed plugin files
-matched the export. This check covers a fresh local install.
+For a new connection the manifest and README request memory access, Skills
+identity and Skills read. A legacy combined connection may have approved
+additional scopes. During reauthorization the recovery guidance requires
+confirming the latest complete approved scope set from the user or their approval
+record. Server fixtures preserved existing grants and completed a legacy consent
+flow with the narrower grant for the new connection.
+
+Two clean exports on Node 24.22.3 yielded identical files. The host export digest
+over sorted paths, Git modes and per-file SHA-256 values is
+`63f1cea8614947ac492e6f58665d7c1b2f541a4b239827ad08183c9f49fd9442`.
+Codex CLI 0.156.1 installed matching plugin files in a disposable local fixture.
+A separate disposable Git Marketplace fixture upgraded 0.9.0 to matching 0.10.0
+bytes. Authenticated upgrade and reauthorization are separate acceptance checks.
+
+The paired server source declares memory index selection and a Sync limit, and
+exposes compilation and assessed compilation together when the account and
+server admit them. Live capabilities are checked through the discovered schemas
+and fresh session context.
 
 The existing Export integrity workflow hashes the committed export and this
 review document. Publication requires separate approval after production
