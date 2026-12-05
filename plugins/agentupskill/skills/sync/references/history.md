@@ -6,7 +6,7 @@ Follow only the branch for the failed step. Keep the draft, exact inputs, error 
 Re-authenticate only for expired sign-in or insufficient required access. For missing tools, rediscover the bundled connector or reload this chat.
 A missing tool alone cannot establish a missing grant. Do not reinstall, reset access or re-login merely to expose tools.
 Confirm the latest complete approved scope set from the user or their approval record,
-including any reductions. A prior combined setup used memory:identity,memory:read,memory:write,skills:identity,skills:read,skills:write. Do not infer
+including any reductions. A prior combined setup used memory:identity,memory:read,memory:write,skills:identity,skills:read. Do not infer
 consent from discovery, credentials or an older grant. Never inspect token stores.
 Use only explicit scopes. Never restore withdrawn scopes or use unscoped login. Show the proposed scope union before login. For confirmed first-time Memory-only
 access, use exactly the required Memory scopes. Stop on broader browser consent.
@@ -17,7 +17,7 @@ access, use exactly the required Memory scopes. Stop on broader browser consent.
 - source_preparing: keep the draft. Wait the full retryAfterSeconds from receipt.
   Repeat only the read or ACK that was preparing, with that call's own selectors.
   Retry a Save only if it explicitly returned unstaged, using the same operationId
-  and byte-identical payload. After three preparing attempts, stop and retain the draft
+  and byte-identical payload. After five preparing attempts, stop and retain the draft
   and original selector. Report the pending step and suggest resuming it later.
 - rate_limited: the call did not run. Wait retryAfterSeconds and repeat the same
   call once (same operationId for a save). If still rate_limited, stop and ask

@@ -49,8 +49,7 @@ For omitted detail, conflict, uncertainty, stale sources, unknown/incomplete
 coverage, newly relevant uncited information or explicit history requests, widen
 to the necessary exact originals within the admitted budget. Where supported,
 selection: 'all' discovers bounded current source metadata; load only relevant
-complete current notes/documents or linked item records. On an older host without
-selection or index.knowledge.artifacts, use bounded legacy query/focus discovery,
-prefer identified orientation/relevant compiled pages when present, and report
-knowledge-first discovery unavailable. Empty knowledge is not proof of no sources.
+complete current notes/documents or linked item records. Report knowledge-first
+discovery unavailable when the required metadata is missing. Empty knowledge is
+not proof of no sources.
 Do not replace a missing exact original with a summary or a later current note.
