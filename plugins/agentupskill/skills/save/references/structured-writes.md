@@ -6,7 +6,7 @@ Follow only the branch for the failed step. Keep the draft, exact inputs, error 
 Re-authenticate only for expired sign-in or insufficient required access. For missing tools, rediscover the bundled connector or reload this chat.
 A missing tool alone cannot establish a missing grant. Do not reinstall, reset access or re-login merely to expose tools.
 Confirm the latest complete approved scope set from the user or their approval record,
-including any reductions. A prior combined setup used memory:identity,memory:read,memory:write,skills:identity,skills:read,skills:write. Do not infer
+including any reductions. A prior combined setup used memory:identity,memory:read,memory:write,skills:identity,skills:read. Do not infer
 consent from discovery, credentials or an older grant. Never inspect token stores.
 Use only explicit scopes. Never restore withdrawn scopes or use unscoped login. Show the proposed scope union before login. For confirmed first-time Memory-only
 access, use exactly the required Memory scopes. Stop on broader browser consent.
@@ -17,7 +17,7 @@ access, use exactly the required Memory scopes. Stop on broader browser consent.
 - source_preparing: keep the draft. Wait the full retryAfterSeconds from receipt.
   Repeat only the read or ACK that was preparing, with that call's own selectors.
   Retry a Save only if it explicitly returned unstaged, using the same operationId
-  and byte-identical payload. After three preparing attempts, stop and retain the draft
+  and byte-identical payload. After five preparing attempts, stop and retain the draft
   and original selector. Report the pending step and suggest resuming it later.
 - rate_limited: the call did not run. Wait retryAfterSeconds and repeat the same
   call once (same operationId for a save). If still rate_limited, stop and ask
@@ -47,11 +47,9 @@ steps; everything in SKILL.md still applies.
 
 Before preparing structured writes, inspect the actually discovered save tool's
 input schema. It must advertise structured; plugin version, a merge or absent
-session_context descriptors do not prove support. If the schema omits structured
-or you cannot inspect it, omit that field, preserve useful proposed items/document
-changes in the complete cumulative note, and report that only the note was saved:
-item/document persistence was unavailable. Do not deploy or change connectors to
-enable it. The remaining structured instructions apply only when supported.
+session_context descriptors do not prove support. Send only fields the schema
+supports. Keep unsupported proposals in the cumulative note and report them as
+unpersisted. Do not deploy or change connectors to enable them.
 
 Use optional structured items for reusable facts alongside that readable note.
 Keep all ten meanings available: Decision, Observation, Learning, Preference / Constraint,
@@ -85,7 +83,8 @@ reference existing item IDs and exact revisions plus a source; do not infer link
 from similar wording. A changed or withdrawn premise flags review without reversing
 an accepted decision. Use returned IDs for references in a later save when needed.
 
-Living documents have separate IDs, sections and version histories. Only create or
+Living documents have separate IDs, sections and version histories. The immutable
+document revision path is documents/<id>/revisions/<operation-id>.json. Only create or
 patch a document within the user's existing direction. Propose uncertain changes
 in the note without applying them. A create needs checked authority and section
 ownership: authored, generated or external. A patch names the existing document ID,
@@ -99,8 +98,7 @@ Retain linked item IDs/sources when still relevant; a supplied list replaces tha
 
 Before writing orientation metadata, inspect the actual nested create/update schema
 for purpose, reviewedAt, nullable clearing and metadata-only sections support.
-On an older host preserve the proposed orientation in the note and report it as
-unpersisted. Never silently strip unsupported metadata or infer support from version.
+Never silently strip unsupported metadata or infer support from version.
 Assign, clear or transfer purpose only under explicit operator direction, using
 revisionOrigin: operator-directed and checked attributable authority. Omission
 preserves purpose; update purpose: null clears it and its review date. Use one

@@ -8,8 +8,7 @@
         "memory:read",
         "memory:write",
         "skills:identity",
-        "skills:read",
-        "skills:write"
+        "skills:read"
       ]
     }
   }

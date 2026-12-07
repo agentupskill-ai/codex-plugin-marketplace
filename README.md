@@ -5,7 +5,7 @@ from the official marketplace. Approve access and choose your account in the bro
 If sign-in is needed, have Codex discover the installed connector's registered
 name and verify its endpoint is https://app.agentupskill.ai/mcp. Stop on a
 conflicting host or project entry, even if disabled. For a new combined setup,
-after approval, use codex mcp login <registered name> --scopes memory:identity,memory:read,memory:write,skills:identity,skills:read,skills:write.
+after approval, use codex mcp login <registered name> --scopes memory:identity,memory:read,memory:write,skills:identity,skills:read.
 Choose your own account and review the browser consent. Stop if it requests
 broader access. An existing grant's approved scopes must be preserved.
 
