@@ -18,3 +18,7 @@ The Export integrity workflow compares the exact committed tree to the checksum
 receipt. The separate generator comparison verifies the generated paths, modes
 and bytes. The prior release context remains as a historical record. The
 candidate is held for screening before publication.
+
+The trusted workflow's checksum step passed on candidate `0945095690a5`.
+This follow-up records that check and refreshes the receipt to include this
+note. The 13 generated files retain the same bytes and modes.
