@@ -25,6 +25,12 @@ the generator commit and runner evidence to these bytes.
 
 The unchanged Export integrity workflow verifies this committed tree against
 its receipt for each candidate head. The independent generator comparison
-verifies the generated paths, modes and bytes separately. The previous
-reviewed head passed the hosted workflow. The candidate is held for screening
-before publication.
+verifies the generated paths, modes and bytes separately. The hosted workflow
+also passed on provenance-fold head `d98d6eb54e4c`. This note records that
+result and refreshes the receipt. The candidate is held for screening.
+
+The pinned Codex client preserves the bundled manifest's server key when no
+higher-priority declaration shadows it. An offline configuration check on
+0.174.0-alpha.17 resolved the exact name and endpoint. The Skills text stops
+if a host presents a different registered name so it can keep the explicit
+server argument approved for E1.
