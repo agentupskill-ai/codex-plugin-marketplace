@@ -9,5 +9,5 @@ When the user's task may match one of their selected Agent Upskill skills, or th
 
 After all pages have arrived, match the task against the listed skill descriptions, then call `read_mcp_resource` with that server on the listed `skill://agentupskill/<id>/SKILL.md`. Read the complete file from start to end before you act, and follow every instruction in it, including any at the end. Then open only the references it links, by their listed `skill://` URIs. Do not guess paths.
 
-If a read is refused, list resources again. If a list call fails at any page, also list resources again. Use at most one recovery listing per conversation across both cases. Discard all earlier pages and start that recovery from the first page without a cursor. If any list call fails or a read is refused after the recovery starts, stop and report the failure.
+If a read is refused, list resources again. If a list call fails at any page, also list resources again. Use at most one recovery listing per conversation across both cases. Discard all earlier pages and start that recovery from the first page without a cursor. Once recovery starts, stop and report any failed list call or refused read.
 Explain the outcome in plain language.

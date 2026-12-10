@@ -71,8 +71,8 @@ or a failed list call. That listing starts without a cursor and discards
 prior pages. A subsequent failure stops and is reported. The valid
 continuation sequence and isolated page steps keep their previous behavior.
 
-The current 1,733-byte Skills export has SHA-256
-`086c4f996e5ae5ac3205a66d1df107f01bec86858da0f57e5bb887445f00d823`.
+The current 1,709-byte Skills export has SHA-256
+`87522817c1b52020e95bb2fc5f544d9b42bd0e1cc511d1fd88719aa9dbb31716`.
 The corresponding 13-file generator export digest is
-`7b963a203c758dea73f85c4c626ca86519988c42e614d19fbeb3c4b612152a71`.
+`f1d9fc61d51625790107016203e122bfe032f1a4569eaae52e8ec2a3edfcdf1c`.
 Only the generated Skills file changes from the initial A6 package.
