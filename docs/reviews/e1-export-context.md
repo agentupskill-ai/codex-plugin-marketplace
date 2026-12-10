@@ -1,12 +1,13 @@
 # Agent Upskill 0.10.1 export review
 
-This candidate packages the approved E1 revision 3 Skills guidance with the
-pre-screen provenance fold and the December 10 A6 revision. The description gives the
+This candidate packages the Skills guidance for Agent Upskill 0.10.1,
+including the December 10, 2026 changes to resource listing and recovery. The description gives the
 trigger and action. Before listing, the Skills workflow verifies the bundled
 connector's provenance and name and stops on a shadowing entry. The body names
 the native resource helpers, asks for a complete main-file read, and limits
-follow-up reads to its linked references. After a refused read, it asks for a
-fresh list. The plain-language outcome sentence closes the body.
+follow-up reads to its linked references. The recovery policy below applies
+to a refused read or a failed list call. The plain-language outcome sentence
+closes the body.
 
 The exporter produced 13 files. The plugin manifest and Skills main file are
 the two generated files changed from official 0.10.0. The generated Save and
@@ -21,8 +22,7 @@ unpublished 0.10.1 candidates. Their Skills hashes were
 The pre-A6 13-file generator export digest was
 `09caa767b10840856402c9f4415ff0252b3718080b12432336342ac2b537b92d`.
 It covers sorted paths, Git modes and per-file SHA-256 values. Two clean
-exports produced identical paths and content. The lane release record binds
-the generator commit and runner evidence to these bytes.
+exports produced identical paths and content.
 
 The unchanged Export integrity workflow verifies this committed tree against
 its receipt for each candidate head. The independent generator comparison
@@ -37,7 +37,7 @@ if a host presents a different registered name so it can keep the explicit
 server argument approved for E1.
 
 
-## December 10 A6 Skills export
+## Paged Skills listing, December 10, 2026
 
 Each native list call runs alone in its own step. The workflow starts
 with the bundled server and no cursor. It then passes each returned
@@ -64,15 +64,23 @@ workflow reproduced the 15-file receipt for that head. This note and its
 receipt do not change the generated package.
 
 
-### A6 adversarial recovery fold
+### Recovery after a failed listing or refused read
 
 The Skills workflow allows one shared recovery listing after a refused read
 or a failed list call. That listing starts without a cursor and discards
-prior pages. A subsequent failure stops and is reported. The valid
-continuation sequence and isolated page steps keep their previous behavior.
+prior pages. After that allowance is used, any failed list call or
+refused read stops the standalone workflow and is reported, including on
+a later task in the same conversation. Sync retains its own
+selection-change refresh instructions. The valid continuation sequence
+and isolated page steps keep their previous behavior.
 
 The current 1,709-byte Skills export has SHA-256
 `87522817c1b52020e95bb2fc5f544d9b42bd0e1cc511d1fd88719aa9dbb31716`.
 The corresponding 13-file generator export digest is
 `f1d9fc61d51625790107016203e122bfe032f1a4569eaae52e8ec2a3edfcdf1c`.
 Only the generated Skills file changes from the initial A6 package.
+
+
+GitHub Actions Export integrity passed on `675277f5aaa5` with the same
+generated package. Editing this review note changes the committed-tree
+receipt. The 13 generated files and their digest retain the values above.
