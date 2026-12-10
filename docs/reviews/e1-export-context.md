@@ -45,9 +45,9 @@ with the bundled server and no cursor. It then passes each returned
 matches across the descriptions after the last page. A refused read
 starts a fresh listing from the first page.
 
-The revised 1,450-byte Skills file has SHA-256
+The initial 1,450-byte A6 Skills file had SHA-256
 `23d764d0b108de48ca4940c36a2cc93ea1fb7ef3f23d984d8060b810dab42878`.
-The reviewed generator's 13-file export digest is
+The initial A6 13-file generator export digest was
 `0d138013d54b5690a86b06f22dceb4320a8eacab01805381cef80be45610a251`.
 Repeated clean generator exports matched. The updated receipt covers
 the regenerated Skills file and this note. The integrity workflow keeps
@@ -62,3 +62,17 @@ delivery for an aggregate result.
 GitHub Actions Export integrity passed on A6 head `011f4518c608`. The
 workflow reproduced the 15-file receipt for that head. This note and its
 receipt do not change the generated package.
+
+
+### A6 adversarial recovery fold
+
+The Skills workflow allows one shared recovery listing after a refused read
+or a failed list call. That listing starts without a cursor and discards
+prior pages. A subsequent failure stops and is reported. The valid
+continuation sequence and isolated page steps keep their previous behavior.
+
+The current 1,733-byte Skills export has SHA-256
+`086c4f996e5ae5ac3205a66d1df107f01bec86858da0f57e5bb887445f00d823`.
+The corresponding 13-file generator export digest is
+`7b963a203c758dea73f85c4c626ca86519988c42e614d19fbeb3c4b612152a71`.
+Only the generated Skills file changes from the initial A6 package.
