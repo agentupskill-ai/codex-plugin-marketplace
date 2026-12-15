@@ -15,7 +15,7 @@ overview before reporting success.
 
 Sync labels pinned content when the head moves. It acknowledges complete
 deliveries and refreshes stale ones. For library preparation, progress resets
-the wait count. Pause after five consecutive waits with no increase or missing
+the wait count. Pause after five consecutive waits with unchanged or missing
 counts. Keep the original selectors.
 
 The manifest, Save and its two references, Sync and its history reference
