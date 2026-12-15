@@ -3,14 +3,14 @@ name: sync
 description: Bring saved Agent Upskill Individual context into a new or ongoing conversation, or learn what changed in other saved sessions. This does not pull or reset application code.
 ---
 
-Use only the bundled agentupskill-bundled-connect at https://app.agentupskill.ai/mcp. Discover its registered name. Stop on unknown provenance or a shadowing host/project entry, even disabled. For missing tools rediscover or reload this chat; never substitute another route.
-Follow every step. When a linked reference's condition applies, read it fully
-first; it adds steps and replaces none of these.
+Use only the bundled agentupskill-bundled-connect at https://app.agentupskill.ai/mcp. Discover its registered name. Stop on unknown provenance or a shadowing host/project entry, even disabled. Rediscover missing tools or reload. Never substitute. Read each applicable link fully before acting.
 
 Explain the outcome in plain language. Give technical details only when asked. When work stops, say what happened, what changed and what to do next. If operator help is needed, say “Message the person who invited you to Agent Upskill.”
 Resume pending work with original selectors. Use the client’s conversationId when available (Codex environment: CODEX_THREAD_ID). If no ID is known, call session_context first without it. Retain its ID even on preparation for every later ID-taking call. Never write without it.
 Re-auth: show the latest approved scopes plus memory:identity,memory:read; confirm unknown prior scopes. With consent run codex mcp login <registered name> --scopes with that union. User chooses the account and approves in browser. Stop on broader consent.
-On error retain draft and selectors. Before login or retry read [recovery](references/history.md). Wait retryAfterSeconds from receipt. Wait through yields. Never repeat an uncertain write.
+Keep draft and selectors. Before login or retry read [recovery](references/history.md). Wait retryAfterSeconds from receipt. Wait through yields. Never repeat an uncertain write blindly.
+
+For source_preparing continue while pagesDone grows. After five consecutive waits with counts unchanged or missing, pause and retain the draft and original selector. On sync_ack source_unavailable wait retryAfterSeconds and repeat the same ACK. If still unavailable after five retries, pause, report unacknowledged and keep all three IDs.
 
 1. Inspect the discovered memory_index and sync schemas first. Explicitly start
 with selection: 'knowledge'. Use compact index.knowledge.artifacts role/key and status,
@@ -39,7 +39,9 @@ can be read in full. When needed, request smaller packets or a higher supported
 budget for a complete document. For listed omissions you still need and can read
 within the remaining context budget, acknowledge any complete packet first, then
 request those documents at the same sourceCommit. Report any remaining omissions.
-After source changes or stale_delivery, refresh discovery and select again.
+A document flagged changedSincePin contains pinned bytes. Label its revision.
+Acknowledge complete packets even if the head moved. For current information refresh
+discovery afterward. On stale_delivery refresh discovery and select again.
 For a cited historical revision or explicit history request, and before using
 fresh: true, read [history](references/history.md). If exact history is
 unavailable, say so; never substitute current content.
