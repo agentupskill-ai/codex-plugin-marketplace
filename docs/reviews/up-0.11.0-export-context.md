@@ -38,7 +38,8 @@ the reviewed inventory. Each Git mode is `100644`.
 
 The guidance digest hashes the UTF-8 JSON object mapping generated paths
 containing `/skills/` to their text, sorted by JavaScript `localeCompare` on
-path and serialized with `JSON.stringify`. The 13-file digest uses the
+path and serialized with `JSON.stringify`. The owner verified the sort with
+locale `en-US` and ICU 79.1. The 13-file digest uses the
 [workflow](../../.github/workflows/verify-export.yml) algorithm on the
 generated set alone. In raw path order, hash each path, NUL, Git mode, NUL,
 lowercase content SHA-256 and LF as one stream.
