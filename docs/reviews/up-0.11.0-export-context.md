@@ -18,6 +18,11 @@ deliveries and refreshes stale ones. For library preparation, progress resets
 the wait count. Pause after five consecutive waits with unchanged or missing
 counts. Keep the original selectors.
 
+If `sync_ack` returns `source_unavailable`, wait `retryAfterSeconds` before
+repeating the same acknowledgment. If it still fails that way after five
+retries, pause, report the delivery as unacknowledged and retain its
+conversation, project and delivery IDs.
+
 The manifest, Save and its two references, Sync and its history reference
 change. The other seven generated files retain their bytes, including the
 Skills workflow, connector configuration and marketplace identity.
