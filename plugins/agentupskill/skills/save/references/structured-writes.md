@@ -1,6 +1,4 @@
-# Save: recovery and structured writes
-
-## Connection and checkpoint recovery
+# Save recovery and proposals
 
 Follow only the branch for the failed step. Keep the draft, exact inputs, error and selectors.
 Re-authenticate only for expired sign-in or insufficient required access. For missing tools, rediscover the bundled connector or reload this chat.
@@ -16,9 +14,9 @@ access, use exactly the required Memory scopes. Stop on broader browser consent.
   "Message the person who invited you to Agent Upskill."
 - source_preparing: keep the draft. Wait the full retryAfterSeconds from receipt.
   Repeat only the read or ACK that was preparing, with that call's own selectors.
-  Retry a Save only if it explicitly returned unstaged, using the same operationId
-  and byte-identical payload. After five preparing attempts, stop and retain the draft
-  and original selector. Report the pending step and suggest resuming it later.
+  For source_preparing continue while pagesDone grows. After five consecutive waits with counts unchanged or missing, pause and retain the draft and original selector.
+  Reset the wait count on progress. Work serially. The tools save and save_prepare never require preparation.
+  Report a pause as unfinished and suggest resuming the same request later. On sync_ack source_unavailable wait retryAfterSeconds and repeat the same ACK. If still unavailable after five retries, pause, report unacknowledged and keep all three IDs.
 - rate_limited: the call did not run. Wait retryAfterSeconds and repeat the same
   call once (same operationId for a save). If still rate_limited, stop and ask
   the user to try again in a few minutes.
@@ -32,96 +30,55 @@ access, use exactly the required Memory scopes. Stop on broader browser consent.
   Tell the user: "Message the person who invited you to Agent Upskill."
 Whenever a response gives action: contact_operator or says to contact the
 operator, tell the user "Message the person who invited you to Agent Upskill." instead of naming an operator,
-after following its other guidance: when it says to call save_receipt, do so with
-the same selector. Keep any returned selector or operationId; never prepare a
-replacement.
+after following its other guidance: when it says to call save_status, do so with
+the same selector. Keep any returned selector or operationId.
 
-For stale_delivery on ACK or replay: The packet is stale. Keep your draft and stop queued work at the old commit. Refresh session_context and discovery, then pin a new Sync delivery at the new source commit. Account for every returned document. Reuse a complete, previously read body only after verifying its hash. Read changed, missing or clipped bodies in full. ACK with complete:true using the original conversationId and the projectId and deliveryId from this fresh packet. Reconcile affected briefing and compilation dependencies before continuing.
+For an explicit rejected result, correct the input under the same ID. With
+invalid_request recheck the schema, every proposal and UUID, limits, overview
+section IDs and hashes. Never drop a proposal or silently convert it to prose to bypass rejection.
+If correction would change the operation ID or the request is rejected again,
+stop and report the blocker with the draft intact. This rejection says nothing
+about another send under that ID. Check save_status for that send. Otherwise,
+when its outcome is uncertain, check save_status before resending. For a
+migration error keep the draft and seek help. Do not reset the account.
 
-For stale_delivery on Save: The source or access changed during Save. Publication is uncertain. Keep the original conversation ID, operation ID and exact payload. Call the original save_receipt first. If access needs reconciliation or the receipt is unresolved, keep the operation pending. Once published, verify its original content with save_read before reporting it.
+For stale_delivery on ACK or replay: The packet is stale. Keep your draft and stop queued work at the old commit. Refresh session_context and discovery, then pin a new Sync delivery at the new source commit. Account for every returned document. Reuse a complete, previously read body only after verifying its hash. Read changed, missing or clipped bodies in full. ACK with complete:true using the original conversationId and the projectId and deliveryId from this fresh packet. Reconcile changed sources before continuing.
 
-## Structured items, living documents and orientation
+Keep the draft, original IDs and access. Honor any retry interval, then recover the original save_status first. For missing exact content, retain the same operationId and use save_read once saved. If still uncertain, keep this operation pending.
+A note-only receipt does not prove the complete Save. Verify one overview and its exact sections at documents/<id>/revisions/<operation-id>.json.
 
-Read this section before preparing any structured field for Save. It adds to the Save
-steps; everything in SKILL.md still applies.
+## Writing a proposal
 
-Before preparing structured writes, inspect the actually discovered save tool's
-input schema. It must advertise structured; plugin version, a merge or absent
-session_context descriptors do not prove support. Send only fields the schema
-supports. Keep unsupported proposals in the cumulative note and report them as
-unpersisted. Do not deploy or change connectors to enable them.
+Before preparing proposals, inspect the actually discovered save tool's
+input schema. It must advertise overview. Send only fields the schema
+supports. Never send structured writes. Put proposed items and page edits in the cumulative note, within the user's direction. Save checks syntax only and does not apply proposals. Filing may later apply, decline, supersede or flag them. Report only observed outcomes. Filing never edits a note-overview. Correct this conversation's overview from the cumulative note using save_prepare and the typed overview update in the same Save. Never target another chat's overview. Edits to generated topic sections last only until the topic is next rewritten. Edits to authored sections require needs_operator. External sections remain unchanged.
 
-Use optional structured items for reusable facts alongside that readable note.
-Keep all ten meanings available: Decision, Observation, Learning, Preference / Constraint,
-Procedure, Open item, Reference, Assumption, Feedback and Goal. Split useful mixed
-clauses without losing secondary observations or constraints; retain their common
-parent source and never invent finer source coordinates. Leave uncertain category
-or unknown metadata absent. Do not bulk-convert old notes or force every sentence
-into an item. Category is separate from acceptance, evidence and lifecycle.
-Proposals are not chosen decisions, synthetic UPDATE/ROLLBACK markers are not
-execution, design contracts are not measurements, and merge is not deployment.
-Preserve actor, evidence strength, effective chronology and attribution; old text
-does not override later scoped authority. A requirement needs explicit attributable
-authority. authority.verification: checked means you checked the cited direct
-authority; it is your assertion, not service authentication or permission to act.
-Use reported for a saved approval claim whose underlying authority was not checked.
-Scope is not a permission grant. Expiry and review dates have different meanings.
+Use at most one exact ## Proposals heading starting in column zero. The section ends at the next top-level line starting with two hashes and a space, or at the end of the note. Put the section heading and every proposal block at the top level, outside lists, block quotes, other fences, indented code and HTML blocks. A fence opened on a list-item line belongs to that item. Use one closed fence per entry with info string exactly proposal and one JSON object. Other prose is ignored. Escape line breaks inside JSON strings. No extra keys, nulls, arrays or repeated IDs. A duplicate section or malformed proposal is rejected. Keep examples inside a closed outer fence longer than every inner fence of that character. This illustration is inert.
 
-On a supporting host, session_context returns compact current structured identity/path/revision/hash metadata,
-not their bodies. Fetch needed full catalog/documents using sync with selected paths,
-that sourceCommit and an adequate budget; read every complete document before sync_ack.
-Use fresh only if an already acknowledged body is unavailable in your current context;
-fresh deliberately resets this conversation's receipt baseline. Never upsert from
-metadata alone. Index review notices are capped with reviewCount/reviewTruncated;
-inspect full linked records before applying changes.
-Reuse existing item IDs for corrections across conversations, retaining relevant
-provenance, rationale and relationships in the complete replacement value. New
-items omit id; the platform returns opaque IDs in savedArtifacts. An item upsert
-requires the current catalog expectedHash, or null only before the first catalog.
-Omitting items preserves the catalog. dependsOn, supersedes and conflictsWith
-reference existing item IDs and exact revisions plus a source; do not infer links
-from similar wording. A changed or withdrawn premise flags review without reversing
-an accepted decision. Use returned IDs for references in a later save when needed.
+~~~~markdown
+## Proposals
+~~~proposal
+{"example":"This is not a live proposal."}
+~~~
+~~~~
 
-Living documents have separate IDs, sections and version histories. The immutable
-document revision path is documents/<id>/revisions/<operation-id>.json. Only create or
-patch a document within the user's existing direction. Propose uncertain changes
-in the note without applying them. A create needs checked authority and section
-ownership: authored, generated or external. A patch names the existing document ID,
-exact expectedHash and only the named section IDs with their full replacement bodies.
-Preserve unrelated sections and authored priorities/narrative. Authored edits require
-checked authority; generated sections refresh only with checked authority or their
-recorded explicit-save policy. External sections require fresh source references
-and retain the external system's status authority. Never infer shipped or accepted
-from a merge or an agent report. itemIds link sections to current existing items.
-Retain linked item IDs/sources when still relevant; a supplied list replaces that list.
+Keep one live proposal per item or section in the note. Replace obsolete blocks and explain the correction in prose. Removing a block from this draft does not cancel a proposal in an earlier revision. A changed proposal has a distinct ID and both can still be considered. Competing edits can conflict. Submitting another create can produce a different item. For a correction to an applied create, use update with the verified itemId. If its outcome is pending, flag the risk and clarify the intended change before proposing a competing create.
 
-Before writing orientation metadata, inspect the actual nested create/update schema
-for purpose, reviewedAt, nullable clearing and metadata-only sections support.
-Never silently strip unsupported metadata or infer support from version.
-Assign, clear or transfer purpose only under explicit operator direction, using
-revisionOrigin: operator-directed and checked attributable authority. Omission
-preserves purpose; update purpose: null clears it and its review date. Use one
-atomic save to clear the old designation and assign another with current hashes.
-If existing designations are ambiguous, retain access, show the candidates and
-repair only within operator direction; never choose a winner by title or ID.
-A reviewedAt declaration reports an actual review of the complete resulting
-document, with checked authority and its supporting source, not operator acceptance.
-Use metadata-only sections: [] to renew a review or change purpose when supported.
-Future dates are invalid; retain the proposed handoff for correction, never silently
-clamp/drop the declaration. Changed content, sources, links, state, purpose or
-attribution invalidates current review unless renewed. Generated refreshes may
-legitimately leave the current version not reviewed; prior evidence stays in history.
-A byte-identical patch preserves review. Clearing and declaring review together is
-invalid. Preserve authored priorities and never migrate the legacy brief silently.
+A decline or needs_operator decision applies to its run. A proposal retained in another Save may be considered again. Keep the outcome in prose and carry a live block forward only while the proposal is intended.
 
-After dispatch, verify structured effects before reporting them.
-For structured writes, require the returned artifacts and their complete texts to
-account for every requested item upsert and document create/patch, including the
-requested values and returned IDs/revisions. Verify each savedArtifacts text against
-its contentHash and show the affected items/documents with immutable source links.
-A note-only receipt does not prove requested structured effects. If effects are
-missing or cannot be verified, recover the original save_receipt first.
-For missing exact content, retain the same operationId and use save_read.
-Report unverified effects without claiming they saved or dispatching a replacement.
-One verified published operation proves the note and the structured effects it accounts for.
+Generate a unique lowercase UUID for each proposal. Keep its UUID while unchanged across Saves and retries. Generate a new UUID when content changes. Use lowercase UUIDs for all other IDs copied from verified records. All fields except target are strings. Text must be nonblank without NUL, at most 524288 UTF-8 bytes within the whole note's limit.
+
+- For kind item include id, kind, action, category, text, authority. Choose one action from create, update, withdraw. Include itemId exactly for update, withdraw. Use the actual existing item ID, never a proposal ID. Choose one category from Decision, Observation, Learning, Preference / Constraint, Procedure, Open item, Reference, Assumption, Feedback, Goal. Choose authority from reported, checked. Use checked only for verified direct authority. Filing records it as reported. An item label grants no permission.
+- For kind page-edit include id, kind, target, text. The target object contains exactly topicKey, sectionId or documentId, sectionId. Use an existing topicKey of 1–128 ASCII letters, digits, underscores or hyphens, or an existing documentId. Confirm the sectionId. Supply its complete replacement text. If the target or authority is uncertain, describe the idea as prose outside the section.
+
+These two examples show the format. Never submit their sample IDs or content.
+
+## Proposals
+
+~~~proposal
+{"id":"55555555-5555-4555-8555-555555555555","kind":"item","action":"create","category":"Observation","text":"The review finished.","authority":"reported"}
+~~~
+
+~~~proposal
+{"id":"66666666-6666-4666-8666-666666666666","kind":"page-edit","target":{"topicKey":"review","sectionId":"77777777-7777-4777-8777-777777777777"},"text":"Review finished. Approval is pending."}
+~~~
