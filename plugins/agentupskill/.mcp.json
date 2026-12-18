@@ -3,6 +3,7 @@
     "agentupskill-bundled-connect": {
       "type": "http",
       "url": "https://app.agentupskill.ai/mcp",
+      "tool_timeout_sec": 570,
       "scopes": [
         "memory:identity",
         "memory:read",
