@@ -8,7 +8,8 @@ matching service deployment and separate approval.
 
 Save checks the required tools and overview schema before preparation.
 For an abandoned Save or a reported open operation, check its status before
-deciding whether to resend. Keep the original operation ID.
+deciding whether to resend. Keep the original operation ID. The single
+resend limit below applies to pending Saves.
 
 On a pending Save, keep the draft and operation ID. Resolve any refusal or
 lost access first. Wait at least `retryAfterSeconds` and check `save_status`.
@@ -29,10 +30,11 @@ For source preparation, pause after five consecutive waits with unchanged
 or missing counts. Only growth resets the count. Report a decrease and keep
 the same selector.
 
-Sync keeps the original packet identifiers through acknowledgment, refreshes
-discovery for stale deliveries and omits Save-only payload repair. The
-connector, scopes, marketplace identity, onboarding skill and Skills workflow
-are unchanged.
+Sync acknowledges each complete packet with that packet’s project and
+delivery IDs. If a delivery is stale, refresh discovery and get a new packet.
+Keep the conversation ID and use the fresh packet’s project and delivery IDs
+when acknowledging it. Sync omits Save-only payload repair. The connector,
+scopes, marketplace identity, onboarding skill and Skills workflow are unchanged.
 
 ## Verification
 
