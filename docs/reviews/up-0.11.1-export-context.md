@@ -6,18 +6,28 @@ matching service deployment and separate approval.
 
 ## Recovery changes
 
+Save checks the required tools and overview schema before preparation.
+For an abandoned Save or a reported open operation, check its status before
+deciding whether to resend. Keep the original operation ID.
+
 On a pending Save, keep the draft and operation ID. Resolve any refusal or
 lost access first. Wait at least `retryAfterSeconds` and check `save_status`.
 If the Save is still pending, record the resend with the draft before
 sending it once under the same ID. If the resend returns pending, stop,
 keep the draft and ID and tell the user how to get help. If you cannot
 tell whether the resend ran, check status and pause for help instead of
-sending again. Do not resend a marker mismatch or retry a source limit.
+sending again. A saved result requires proof. A failed operation is final
+for that ID. Do not resend a marker mismatch or retry a source limit.
 
 When a reply is lost, recover proof for the original ID before comparing
 with the current note. Use `save_read` for missing exact content once saved.
 The guidance also covers changed evidence, recurring overview conflicts,
 rejection recovery, draft retention, proposal examples and withdrawal text.
+A rendering example shows which bytes to include when checking the note hash.
+
+For source preparation, pause after five consecutive waits with unchanged
+or missing counts. Only growth resets the count. Report a decrease and keep
+the same selector.
 
 Sync keeps the original packet identifiers through acknowledgment, refreshes
 discovery for stale deliveries and omits Save-only payload repair. The
