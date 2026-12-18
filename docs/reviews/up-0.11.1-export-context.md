@@ -8,10 +8,11 @@ matching service deployment and separate approval.
 
 On a pending Save, keep the draft and operation ID. Resolve any refusal or
 lost access first. Wait at least `retryAfterSeconds` and check `save_status`.
-If the Save is still pending, resend once under the same ID. Record the
-resend so a restart cannot reset the count. If it remains pending, stop,
-keep the draft and ID and tell the user how to get help. Do not resend a
-marker mismatch or retry a source limit.
+If the Save is still pending, record the resend with the draft before
+sending it once under the same ID. If the resend returns pending, stop,
+keep the draft and ID and tell the user how to get help. If you cannot
+tell whether the resend ran, check status and pause for help instead of
+sending again. Do not resend a marker mismatch or retry a source limit.
 
 When a reply is lost, recover proof for the original ID before comparing
 with the current note. Use `save_read` for missing exact content once saved.
