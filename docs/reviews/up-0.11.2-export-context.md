@@ -10,7 +10,9 @@ The bundled server `agentupskill-bundled-connect` now sets
 `tool_timeout_sec` to the number 570. This allows up to nine minutes of
 service time plus 30 seconds of client and transport margin. The default
 also applies to other tools and resource reads on that server. A shorter
-caller timeout can still end a request earlier. No user configuration
+caller timeout can still end a request earlier. This budget accommodates a long-running request in a single call.
+A stalled call can therefore take longer to return. Keep following each
+tool’s existing retry and recovery instructions. No user configuration
 change is required.
 
 The single HTTP endpoint remains `https://app.agentupskill.ai/mcp`.
@@ -27,6 +29,13 @@ offline install using the Desktop runtime `0.178.0-alpha.5` matched all
 nine plugin files. The runtime reported one enabled bundled server at
 the expected URL with the numeric timeout. This check does not establish
 the effective wait on a live connection or confirm an in-place upgrade.
+It makes no compatibility claim for other CLI or Desktop versions.
+
+After publication and service alignment, the release owner will check the
+upgrade from 0.11.1 after restart, including the marketplace source, enabled
+plugin, installed files, connector settings and available tools. Measuring
+the effective wait requires a separate authorized run. A configuration
+readback alone cannot establish the duration.
 
 | Input | SHA-256 |
 | --- | --- |
