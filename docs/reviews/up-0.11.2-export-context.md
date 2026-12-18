@@ -6,15 +6,17 @@ approval after the matching service deployment.
 
 ## Connector change
 
-The bundled server `agentupskill-bundled-connect` now sets
-`tool_timeout_sec` to the number 570. The value budgets nine minutes for
-one long-running service request and 30 seconds for client and transport
-overhead. It sets a client default for the whole server, including other
-tools and resource reads. It does not change the time limits of individual
-service operations. Shorter caller or transport limits can end a request
-earlier. Stalled calls can take longer to return. Keep following each tool’s
-existing retry and recovery instructions. No user configuration change is
-required.
+Version 0.11.1 left the timeout unset. Version 0.11.2 sets
+`tool_timeout_sec` to the number 570 on `agentupskill-bundled-connect`.
+The value budgets nine minutes for one long-running request and 30 seconds
+for client and transport overhead.
+
+The plugin keeps one bundled connector so users can retain their existing
+setup. Its server-wide default can affect other tools and resource reads.
+It does not change individual service limits. Shorter caller or transport
+limits can end a request earlier. Stalled calls can take longer to return.
+Keep following each tool’s existing retry and recovery instructions.
+No user configuration change is required.
 
 The single HTTP endpoint remains `https://app.agentupskill.ai/mcp`.
 The five scopes, setup consent, Sync onboarding and all skill files are
