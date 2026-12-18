@@ -7,13 +7,14 @@ approval after the matching service deployment.
 ## Connector change
 
 The bundled server `agentupskill-bundled-connect` now sets
-`tool_timeout_sec` to the number 570. This allows up to nine minutes of
-service time plus 30 seconds of client and transport margin. The default
-also applies to other tools and resource reads on that server. A shorter
-caller timeout can still end a request earlier. This budget accommodates a long-running request in a single call.
-A stalled call can therefore take longer to return. Keep following each
-tool’s existing retry and recovery instructions. No user configuration
-change is required.
+`tool_timeout_sec` to the number 570. The value budgets nine minutes for
+one long-running service request and 30 seconds for client and transport
+overhead. It sets a client default for the whole server, including other
+tools and resource reads. It does not change the time limits of individual
+service operations. Shorter caller or transport limits can end a request
+earlier. Stalled calls can take longer to return. Keep following each tool’s
+existing retry and recovery instructions. No user configuration change is
+required.
 
 The single HTTP endpoint remains `https://app.agentupskill.ai/mcp`.
 The five scopes, setup consent, Sync onboarding and all skill files are
@@ -31,11 +32,16 @@ the expected URL with the numeric timeout. This check does not establish
 the effective wait on a live connection or confirm an in-place upgrade.
 It makes no compatibility claim for other CLI or Desktop versions.
 
-After publication and service alignment, the release owner will check the
-upgrade from 0.11.1 after restart, including the marketplace source, enabled
-plugin, installed files, connector settings and available tools. Measuring
-the effective wait requires a separate authorized run. A configuration
-readback alone cannot establish the duration.
+After publication and service alignment, the release owner will check
+the upgrade from 0.11.1 after restart. Verify the official main source,
+enabled version, installed bytes, single unshadowed HTTP connector, URL,
+numeric timeout, exact five declared scopes and available tools. Stop on
+a mismatch. Preserve earlier consent decisions. A matching scope list in
+a file does not prove what access a user granted.
+
+The publication check covers the configured default. Measuring the
+effective wait on a live connection requires separate authorization.
+A configuration readback cannot establish how long a request will last.
 
 | Input | SHA-256 |
 | --- | --- |
