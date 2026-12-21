@@ -12,8 +12,13 @@ Keep draft and selectors. Before login or retry read [recovery](references/histo
 
 For source_preparing continue while pagesDone grows. After five consecutive waits with counts unchanged or missing, pause and retain the draft and original selector. On sync_ack source_unavailable wait retryAfterSeconds and repeat the same ACK. If still unavailable after five retries, pause, report unacknowledged and keep all three IDs.
 
-1. Inspect the discovered memory_index and sync schemas first. Explicitly start
-with selection: 'knowledge'. Use compact index.knowledge.artifacts role/key and status,
+1. Inspect the discovered memory_index and sync schemas first. For recent activity
+use selection: 'activity' when advertised, without query or focus. Follow
+coverage.nextOffset at the same sourceCommit. Each record links the latest note
+for one conversation. In returned order, read current compilation.path overviews
+with sync at that commit. Label missing overviews unavailable and link the
+original note. Earlier revisions belong to history. Never use an old generated
+briefing as current activity. For topic knowledge start with selection: 'knowledge'. Use compact index.knowledge.artifacts role/key and status,
 joined by path to index.records revision/hash and reading-cost metadata, to select
 relevant complete compiled topic pages. A sourceFingerprint is not a page body
 hash. Follow bounded discovery pages only as needed; keep the
