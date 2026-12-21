@@ -19,6 +19,23 @@ complete reads, acknowledgment and recovery rules apply. The connector,
 five declared scopes, consent policy, 570-second timeout, onboarding skill
 and other skill files are unchanged.
 
+## Compatibility checks before publication
+
+Confirm the matching service is deployed before publishing this package.
+Use these cases to check the guidance. They describe expected behavior
+and do not establish a live session result.
+
+- For orientation, start with knowledge. If activity is absent from the
+  schema, report that limitation. Avoid a full listing as a substitute.
+- For a topic and recent activity together, keep the activity request
+  unfiltered. Search for the topic in a separate knowledge request.
+- Stop when the requested period is covered, the next offset is absent
+  or the remaining reading budget is insufficient. Report any omissions.
+  Sync steps 2 through 4 apply to overview reads, including acknowledgment.
+- After a stale continuation, restart discovery from the first page.
+  Keep results from different revisions separate. Accept only an overview
+  verified against the latest note for that conversation at the same pin.
+
 ## Package checks
 
 Two clean exports matched on all 13 generated paths, file contents and
